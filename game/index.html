@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voidlight Expedition — 虚光远征</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD：左上资源条 -->
+<div id="hud-topleft" class="panel">
+  <div class="bar-row">
+    <span class="bar-label">燃料 FUEL</span>
+    <div class="bar"><div id="fuel-bar"></div></div>
+    <span class="num" id="fuel-num">100</span>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">船体 HULL</span>
+    <div class="bar"><div id="hull-bar"></div></div>
+    <span class="num" id="hull-num">100</span>
+  </div>
+</div>
+
+<!-- HUD：右上样本 / 数据 / 信用点 -->
+<div id="hud-topright" class="panel">
+  <div class="stat-row"><span>矿物 MINERAL</span><span class="num" id="samples-mineral">0</span></div>
+  <div class="stat-row"><span>生物 BIO</span><span class="num" id="samples-bio">0</span></div>
+  <div class="stat-row"><span>遗物 RELIC</span><span class="num" id="samples-relic">0</span></div>
+  <div class="stat-row"><span>数据 DATA</span><span class="num" id="data-count">0</span></div>
+  <div class="stat-row"><span>信用点 CREDITS</span><span class="num" id="credits-count">0</span></div>
+</div>
+
+<!-- HUD：左下当前目标 -->
+<div id="hud-bottomleft" class="panel">
+  <span class="obj-label">目标 OBJECTIVE</span>
+  <span id="objective">点击开始远征</span>
+</div>
+
+<!-- HUD：右下发现日志 -->
+<div id="hud-bottomright" class="panel">
+  <div class="log-title">发现日志 DISCOVERY LOG</div>
+  <ul id="log-list"></ul>
+</div>
+
+<!-- 标题画面 -->
+<div id="title-screen" class="overlay">
+  <div class="card">
+    <h1>VOIDLIGHT<br>EXPEDITION</h1>
+    <p class="subtitle">虚光远征 · 一次横跨三个世界的勘测任务</p>
+    <p class="howto">
+      驾驶勘测船离开灯塔站，飞向 Pyra、Pelagia、Sylvane 三颗行星；<br>
+      靠近行星按 <b>E</b> 登陆，放出漫游车实地采样；<br>
+      <b>Space</b> 扫描隐藏点，躲开熔岩流、风暴与孢子雾；<br>
+      攒够数据与样本后返回灯塔站交差。
+    </p>
+    <p class="controls">
+      WASD / 方向键 飞行与驾驶 · 鼠标点击 设定航线 · E 登陆 / 返回<br>
+      Space 扫描 · R 重开 · M 静音 · Esc 暂停
+    </p>
+    <p class="hint">点击或按任意键开始</p>
+  </div>
+</div>
+
+<!-- 结算画面 -->
+<div id="end-screen" class="overlay hidden">
+  <div class="card">
+    <h2>任务完成</h2>
+    <p class="big-score num" id="end-score">总分 0</p>
+    <p id="end-stats" class="stats"></p>
+    <p id="end-time" class="stats num"></p>
+    <p class="list-title">发现清单</p>
+    <ul id="end-discoveries" class="discovery-list"></ul>
+    <p class="hint">按 R 或点击重新开始</p>
+  </div>
+</div>
+
+<!-- 失败画面 -->
+<div id="stranded-screen" class="overlay hidden">
+  <div class="card">
+    <h2>远征中断</h2>
+    <p id="stranded-reason" class="reason"></p>
+    <p class="list-title">已获得的发现</p>
+    <ul id="stranded-discoveries" class="discovery-list"></ul>
+    <p class="hint">按 R 或点击重新开始</p>
+  </div>
+</div>
+
+<!-- 暂停提示 -->
+<div id="pause-screen" class="overlay hidden">
+  <div class="card small">
+    <h2>已暂停</h2>
+    <p class="hint">按 Esc 或 P 继续</p>
+  </div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
